@@ -1,0 +1,80 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Maven: build backend",
+      "type": "shell",
+      "command": "${workspaceFolder}/backend/tools/apache-maven-3.9.6/bin/mvn.cmd",
+      "args": ["-f", "${workspaceFolder}/backend/pom.xml", "clean", "package"],
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": ["$maven"],
+      "runOptions": { "runOn": "default" }
+    },
+    {
+      "label": "Maven: spring-boot:run (backend)",
+      "type": "shell",
+      "command": "${workspaceFolder}/backend/tools/apache-maven-3.9.6/bin/mvn.cmd",
+      "args": ["-f", "${workspaceFolder}/backend/pom.xml", "spring-boot:run"],
+      "group": "none",
+      "presentation": { "echo": true, "reveal": "always", "panel": "shared" },
+      "problemMatcher": ["$maven"],
+      "options": { "cwd": "${workspaceFolder}/backend" }
+    },
+    {
+      "label": "Run built JAR (backend)",
+      "type": "shell",
+      "command": "java",
+      "args": ["-jar", "${workspaceFolder}/backend/target/backend-0.0.1-SNAPSHOT.jar"],
+      "group": "none",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    }
+    ,
+    {
+      "label": "Backend: run debug (attach 5005)",
+      "type": "shell",
+      "command": "java",
+      "args": ["-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005", "-jar", "${workspaceFolder}/backend/target/backend-0.0.1-SNAPSHOT.jar"],
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "isBackground": false,
+      "options": { "cwd": "${workspaceFolder}/backend" }
+    }
+    ,
+    {
+      "label": "Backend: run debug suspend (wait for debugger)",
+      "type": "shell",
+      "command": "java",
+      "args": ["-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=*:5005", "-jar", "${workspaceFolder}/backend/target/backend-0.0.1-SNAPSHOT.jar"],
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "isBackground": false,
+      "options": { "cwd": "${workspaceFolder}/backend" }
+    }
+    ,
+    {
+      "label": "Frontend: npm install",
+      "type": "shell",
+      "command": "npm",
+      "args": ["install"],
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "options": { "cwd": "${workspaceFolder}/frontend" }
+    },
+    {
+      "label": "Frontend: dev",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "dev"],
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "isBackground": true,
+      "problemMatcher": [] ,
+      "options": { "cwd": "${workspaceFolder}/frontend" }
+    },
+    {
+      "label": "Frontend: build",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "build"],
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "options": { "cwd": "${workspaceFolder}/frontend" }
+    }
+  ]
+}

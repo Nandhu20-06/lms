@@ -1,0 +1,8 @@
+#! 0-lms-namespace.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Namespace
+metadata:
+    name: lms
+    labels:
+        com.docker.compose.project: lms

@@ -1,0 +1,37 @@
+version: '3.8'
+services:
+  mysqldb:
+    image: mysql:8.0
+    container_name: lms-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "Nandhu@05"
+      MYSQL_DATABASE: lms
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  backend:
+    build: ./backend
+    container_name: lms-backend
+    ports:
+      - "8081:8081"
+    environment:
+      # When running containers while your MySQL is running on the host (port 3306), use host.docker.internal
+      # If you want to use the containerized mysqldb service in this compose file, set this to jdbc:mysql://mysqldb:3306/lms
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/lms
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: "Nandhu@05"
+    depends_on:
+      - mysqldb
+
+  frontend:
+    build: ./frontend
+    container_name: lms-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:

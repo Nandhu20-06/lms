@@ -1,0 +1,39 @@
+#! backend-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: backend
+    namespace: lms
+    labels:
+        com.docker.compose.project: lms
+        com.docker.compose.service: backend
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: lms
+            com.docker.compose.service: backend
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: lms
+                com.docker.compose.service: backend
+                com.docker.compose.network.default: "true"
+        spec:
+            containers:
+                - name: lms-backend
+                  image: lms-backend
+                  imagePullPolicy: IfNotPresent
+                  env:
+                    - name: SPRING_DATASOURCE_PASSWORD
+                      value: "Nandhu@05"
+                    - name: SPRING_DATASOURCE_URL
+                      value: "jdbc:mysql://host.docker.internal:3306/lms"
+                    - name: SPRING_DATASOURCE_USERNAME
+                      value: "root"
+                  ports:
+                    - name: backend-8081
+                      containerPort: 8081

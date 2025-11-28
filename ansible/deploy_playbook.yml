@@ -1,0 +1,25 @@
+---
+- name: Build and Deploy LMS fullstack (local)
+  hosts: local
+  connection: local
+  gather_facts: false
+  vars:
+    docker_user: "{{ lookup('env','DOCKER_USER') }}"
+    tag: "latest"
+
+  tasks:
+    - name: Ensure DOCKER_USER variable is set
+      fail:
+        msg: "Please set DOCKER_USER environment variable or update the playbook vars."
+      when: docker_user == '' or docker_user is not defined
+
+    - name: Build and push docker images
+      shell: |
+        pwsh -NoProfile -Command "./scripts/docker/build_and_push.ps1 -DockerUser {{ docker_user }} -Tag {{ tag }}"
+      args:
+        chdir: "{{ playbook_dir }}/.."
+
+    - name: Apply k8s fullstack deployment
+      shell: kubectl apply -f k8s/fullstack-deployment.yaml
+      args:
+        chdir: "{{ playbook_dir }}/.."

@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Launch Spring Boot (LmsApplication)",
+      "request": "launch",
+      "mainClass": "com.lms.LmsApplication",
+      "projectName": "backend",
+      "cwd": "${workspaceFolder}/backend",
+      "preLaunchTask": "Maven: build backend",
+      "args": "",
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "java",
+      "name": "Attach to Spring Boot (5005)",
+      "request": "attach",
+      "hostName": "127.0.0.1",
+      "port": 5005
+    }
+  ]
+}
